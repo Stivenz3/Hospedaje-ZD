@@ -58,3 +58,9 @@ Copia `.env.example` a `.env.local` solo si necesitas configurar valores.
 3. Importa el repositorio en Vercel con el preset de Next.js y configura el dominio. El plan contratado debe [permitir uso comercial](https://vercel.com/docs/limits/fair-use-guidelines).
 4. Configura `NEXT_PUBLIC_SITE_URL` para **Production**, junto con los valores confirmados. Vuelve a compilar tras modificarlos. No uses una URL de preview como dominio canónico.
 5. En el dominio final prueba WhatsApp, sitio bilingüe, sitemap y canonicals. Verifica la propiedad en Search Console, envía `/sitemap.xml` y enlaza el sitio desde Google Business Profile. Mide Lighthouse y Core Web Vitals con el sitio público y una conexión móvil representativa.
+
+### Google Search Console
+
+- Conserva `public/googleb63cd35a82fd6ff7.html` intacto en todos los despliegues, incluso después de verificar. Debe estar disponible en `/googleb63cd35a82fd6ff7.html`, sin autenticación ni redirecciones. Si se añade un proxy de idiomas, esa ruta y las rutas `/robots.txt` y `/sitemap.xml` deben permanecer fuera de la redirección.
+- Usa una propiedad de **prefijo de URL** que coincida con el origen HTTPS final. Antes de pulsar **Verificar**, abre la URL del archivo sin iniciar sesión y comprueba que responde con HTTP 200. Para una propiedad de **dominio**, usa la verificación por DNS de Google.
+- Configura `NEXT_PUBLIC_SITE_URL` con ese mismo origen en **Production** antes de compilar. `robots.txt` permite el rastreo y anuncia el sitemap; `sitemap.xml` contiene las URLs canónicas `/es` y `/en` con sus alternancias de idioma. Envía `sitemap.xml` desde el informe **Sitemaps**.

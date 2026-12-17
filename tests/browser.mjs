@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
 
@@ -224,10 +224,16 @@ try {
   assert.equal(root.status, 308);
   assert.equal(root.headers.get("location"), "/es");
   assert.equal((await fetch(`${base}/fr`)).status, 404);
-  const robots = await fetch(`${base}/robots.txt`);
+  const verificationFile = "googleb63cd35a82fd6ff7.html";
+  const verification = await fetch(`${base}/${verificationFile}`, { redirect: "manual" });
+  assert.equal(verification.status, 200);
+  assert.equal(verification.headers.get("location"), null);
+  assert.deepEqual(Buffer.from(await verification.arrayBuffer()), await readFile(new URL(`../public/${verificationFile}`, import.meta.url)));
+  const robots = await fetch(`${base}/robots.txt`, { redirect: "manual" });
   assert.equal(robots.status, 200);
   const robotsText = await robots.text();
-  const sitemap = await fetch(`${base}/sitemap.xml`);
+  assert.match(robotsText, /^Allow: \/$/m);
+  const sitemap = await fetch(`${base}/sitemap.xml`, { redirect: "manual" });
   assert.equal(sitemap.status, 200);
   const xml = await sitemap.text();
   if (deployedOrigin) {
