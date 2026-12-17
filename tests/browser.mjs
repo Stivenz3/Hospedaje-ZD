@@ -14,7 +14,7 @@ const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
 
 try {
   for (const locale of ["es", "en"]) {
-    const page = await browser.newPage({ reducedMotion: "reduce", deviceScaleFactor: 1 });
+    const page = await browser.newPage({ reducedMotion: "reduce", deviceScaleFactor: 1, hasTouch: true });
     await page.route("https://www.google.com/maps/embed?*", (route) =>
       route.fulfill({ contentType: "text/html", body: "<p>Map iframe test</p>" }));
     page.on("pageerror", (error) => errors.push(error.message));
@@ -32,6 +32,10 @@ try {
     assert.equal(schema.telephone, "+573214329863");
     assert.equal(schema.hasMap, mapsUrl);
     assert.equal(schema.containsPlace.length, 3);
+    assert.equal(schema.checkoutTime, undefined);
+    assert.equal(schema.checkinTime, undefined);
+    assert.doesNotMatch(await page.locator(".faq-list").textContent(), /horario de (?:entrada|salida)|what time is check-out|12:00/i);
+    assert.match(await page.locator(".faq-list").textContent(), locale === "es" ? /24 horas.*sujeto a disponibilidad/ : /24 hours.*subject to room availability/);
     const canonical = page.locator('link[rel="canonical"]');
     if (deployedOrigin) {
       assert.equal(await canonical.getAttribute("href"), `${deployedOrigin}/${locale}`);
@@ -49,6 +53,10 @@ try {
       await page.evaluate(() => document.fonts.ready);
       const actual = await page.evaluate(() => document.documentElement.scrollWidth);
       assert.equal(actual, width, `Overflow at ${width}px (${locale})`);
+      const actions = await page.locator(".room-actions button").evaluateAll((buttons) =>
+        buttons.map((button) => button.getBoundingClientRect().height));
+      assert.equal(actions.length, 6);
+      assert.ok(actions.every((height) => height >= 44), `Room action too small at ${width}px (${locale})`);
       if (screenshotDir && locale === "es" && [390, 1440].includes(width)) {
         await mkdir(screenshotDir, { recursive: true });
         await page.screenshot({ path: join(screenshotDir, `hospedaje-${width}.png`) });
@@ -84,13 +92,29 @@ try {
     assert.equal(await page.locator("#galeria, a[href='#galeria']").count(), 0);
     assert.deepEqual(await page.locator(".hero-copy .button-row a").evaluateAll((links) => links.map((a) => a.hash)),
       ["#cotizador", "#habitaciones"]);
-    for (const i of [1, 2]) {
-      await page.locator(".room-photo").nth(i).click();
+    const cards = page.locator(".room-grid .room");
+    for (const [i, id, count] of [[0, "queen", 5], [1, "double", 4], [2, "twin", 4]]) {
+      const photos = cards.nth(i).locator(".room-actions .button-outline");
+      assert.equal(await photos.innerText(), locale === "es" ? "Ver fotografías" : "View photos");
+      if (i === 0) await photos.press("Enter");
+      else await photos.tap();
       await dialog.waitFor();
-      assert.match(await dialog.locator(".lightbox-controls p").innerText(), /1 \/ 4/);
-      await dialog.locator(".lightbox-close").click();
+      assert.equal(await dialog.getAttribute("id"), `room-photos-${id}`);
+      assert.equal(await page.locator("dialog[open]").count(), 1);
+      assert.match(await dialog.locator(".lightbox-controls p").innerText(), new RegExp(`1 / ${count}`));
+      await dialog.locator(".lightbox-controls button").last().tap();
+      assert.match(await dialog.locator(".lightbox-controls p").innerText(), new RegExp(`2 / ${count}`));
+      await page.keyboard.press("ArrowLeft");
+      await page.keyboard.press("ArrowLeft");
+      assert.match(await dialog.locator(".lightbox-controls p").innerText(), /baño|bathroom/i);
+      await dialog.locator(".lightbox-close").tap();
       await dialog.waitFor({ state: "hidden" });
+      assert.equal(await photos.evaluate((el) => el === document.activeElement), true);
     }
+    await cards.first().locator(".room-actions .button-primary").tap();
+    assert.equal(await page.locator("#quote-room").inputValue(), "queen");
+    assert.match(await page.locator(".booking-summary").innerText(), /75[.,]000 COP/);
+    await page.locator("#quote-room").selectOption("double");
 
     await page.locator("#packages-occupancy").selectOption("2");
     await page.locator(".package-options button").last().click();
@@ -128,6 +152,26 @@ try {
     assert.equal(await page.locator("#quote-packageId").inputValue(), "breakfast");
     await page.locator('.booking-pet input').check();
     assert.match(await page.locator(".booking-total").innerText(), /292[.,]000 COP/);
+    for (const [i, id, total] of [[1, "double", 222], [2, "twin", 242], [0, "queen", 292]]) {
+      const card = cards.nth(i);
+      const book = card.locator(".room-actions .button-primary");
+      assert.equal(await book.innerText(), locale === "es" ? "Reservar habitación" : "Book room");
+      if (i === 1) await book.press("Enter");
+      else await book.tap();
+      assert.equal(await page.locator("#quote-room").inputValue(), id);
+      assert.equal(await page.locator(".quote-room-selection strong").innerText(), await card.locator("h3").innerText());
+      assert.match(await page.locator(".booking-total").innerText(), new RegExp(`${total}[.,]000 COP`));
+      assert.equal(await page.locator("#quote-occupancy").inputValue(), "2");
+      assert.equal(await packageSelect.inputValue(), "breakfast");
+      assert.equal(await page.locator("#quote-arrival").inputValue(), day(0));
+      assert.equal(await page.locator("#quote-departure").inputValue(), day(2));
+      assert.equal(await page.locator(".booking-pet input").isChecked(), true);
+      assert.equal(await page.locator("#cotizador").evaluate((el) => {
+        const top = el.getBoundingClientRect().top;
+        return document.activeElement === el && top >= 0 && top < window.innerHeight / 2;
+      }), true);
+      assert.equal(await page.locator("dialog[open]").count(), 0);
+    }
     if (screenshotDir && locale === "es") {
       await page.locator("#cotizador .booking-quote-grid").screenshot({ path: join(screenshotDir, "cotizador-390.png") });
     }

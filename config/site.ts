@@ -36,7 +36,6 @@ export const site = {
   restaurant: "Restaurante y Asadero Mi Llanerita",
   capacity: 6,
   roomCount: 3,
-  checkOut: { time: "12:00", confirmed: false },
   commercial: { rnt: "" },
 };
 

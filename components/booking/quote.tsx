@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Check } from "lucide-react";
 import { packageIds, rates, roomIds, type Occupancy, type PackageId, type RoomId } from "@/config/rates";
 import { whatsapp, type Locale } from "@/config/site";
 import { booking } from "@/dictionaries/booking";
 import { bookingMessage, calculateQuote, formatCOP, nightlyRate, queenUpgrade, type BookingInput } from "@/lib/booking";
+import { useRoomSelection } from "./room-selection";
 
 type Field = Exclude<keyof BookingInput, "pet">;
 const fields: Field[] = ["arrival", "departure", "occupancy", "room", "packageId"];
@@ -14,7 +16,7 @@ export function Quote({ locale }: { locale: Locale }) {
   const [arrival, setArrival] = useState("");
   const [departure, setDeparture] = useState("");
   const [occupancy, setOccupancy] = useState<Occupancy>(1);
-  const [room, setRoom] = useState<RoomId>("double");
+  const { room, setRoom } = useRoomSelection();
   const [packageId, setPackage] = useState<PackageId>("road");
   const [pet, setPet] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -69,6 +71,9 @@ export function Quote({ locale }: { locale: Locale }) {
           <h2 className="section-title" id="quote-title">{copy.quoteTitle}</h2>
           <p>{copy.quoteIntro}</p>
         </header>
+        <p className="quote-room-selection" role="status">
+          <Check size={16} aria-hidden="true" /> <span>{copy.selectedRoom}: <strong>{rates.rooms[room].name[locale]}</strong></span>
+        </p>
         <div className="booking-quote-grid">
           <form className="booking-panel booking-form" onSubmit={submit} noValidate>
             <div className="booking-date-grid">
@@ -138,7 +143,10 @@ export function Quote({ locale }: { locale: Locale }) {
                   <p className="booking-total">{money(quote.total)} <span>COP</span></p>
                   <p className="booking-summary-meta">{copy.nights(quote.nights)} · {copy.guests(quote.occupancy)} · {money(quote.nightly)} {copy.perNight}</p>
                 </>
-              ) : <p className="booking-summary-meta">{copy.emptyEstimate}</p>}
+              ) : <>
+                <p className="booking-summary-meta">{copy.nightlyEstimate}: {money(nightlyRate(room, occupancy, packageId))} COP</p>
+                <p className="booking-summary-meta">{copy.emptyEstimate}</p>
+              </>}
             </div>
             {quote && (
               <dl className="booking-breakdown">

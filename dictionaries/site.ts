@@ -1,8 +1,6 @@
 import { site } from "@/config/site";
 
 const { neighborhood, locality, region, landmark, direction } = site.address;
-const checkout = site.checkOut.time === "12:00" ? { es: "las 12:00 del mediodía", en: "12:00 noon" } :
-  { es: `las ${site.checkOut.time}`, en: site.checkOut.time };
 const esRoad = `Sobre la vía nacional en sentido ${locality}–${direction}, junto a la estación de servicio ${landmark}, en el mismo lado de la vía.`;
 const enRoad = `On the national highway from ${locality} toward ${direction}, next to the ${landmark} service station on the same side of the road.`;
 const esLocation = `Barrio ${neighborhood}, ${locality}, ${region}. ${esRoad}`;
@@ -32,6 +30,7 @@ export const content = {
     about: { label: "El hospedaje", title: "Un lugar para descansar y seguir tu camino.", body: `En Hospedaje ZD ofrecemos alojamiento familiar en ${locality}, ${region}. Estamos sobre la vía nacional, junto a la estación de servicio ${landmark}, con fácil acceso para viajeros, turistas, trabajadores y transportadores que recorren la costa Caribe colombiana.`, extra: "Contamos con habitaciones privadas, parqueadero incluido y restaurante en las mismas instalaciones. Todo lo necesario para hacer una pausa, sin desviarte de tu ruta.", caption: "Acceso a las habitaciones" },
     rooms: {
       label: "Habitaciones privadas", title: "Tu espacio para descansar.", body: "Tres maneras de descansar. Todas con baño privado, Wi-Fi, parqueadero incluido y entrada independiente desde el pasillo.",
+      bookRoom: "Reservar habitación", viewPhotos: "Ver fotografías",
       queen: { badge: "Recomendada · Mayor comodidad", tagline: "Nuestra habitación más cómoda y espaciosa.", body: "Nuestra habitación de mayor tamaño tiene cama Queen, aire acondicionado independiente y Smart TV. Para quienes desean más espacio y comodidad durante su estadía.", features: ["Cama Queen", "Aire independiente", "Smart TV", "Baño privado", "Hasta 2 personas"] },
       double: { badge: "Opción económica", tagline: "Descanso privado al mejor precio.", body: "Una opción compacta y funcional para viajeros solos o parejas: cama doble, aire acondicionado independiente y ventilador de pared.", features: ["Cama doble", "Aire independiente", "Ventilador de pared", "Baño privado", "Hasta 2 personas"] },
       twin: { badge: "Para compañeros de viaje", tagline: "Viaja acompañado, descansa por separado.", body: "Dos camas independientes, ventilador de piso y climatización compartida desde la Queen, de intensidad variable. No tiene aire acondicionado independiente.", features: ["Dos camas", "Ventilador de piso", "Climatización compartida", "Baño privado", "Hasta 2 personas"] },
@@ -55,7 +54,7 @@ export const content = {
       label: "Antes de tu llegada", title: "Preguntas frecuentes",
       items: [
         ["¿Dónde está ubicado Hospedaje ZD?", esLocation],
-        ["¿Reciben huéspedes durante la noche?", "Sí. La atención está disponible las 24 horas, sujeta a disponibilidad de habitaciones."],
+        ["¿Puedo llegar a cualquier hora?", "Sí. Recibimos huéspedes las 24 horas. El ingreso está sujeto a disponibilidad de habitaciones."],
         ["¿Las habitaciones tienen baño privado?", "Sí. Las tres habitaciones cuentan con baño privado."],
         ["¿El parqueadero está incluido?", `Sí. El hospedaje incluye parqueadero para ${esVehicles}.`],
         ["¿Todas las habitaciones tienen aire acondicionado independiente?", "No. Doble Essential y Queen Premium cuentan con aire acondicionado independiente. Twin Comfort tiene ventilador de piso y recibe climatización compartida."],
@@ -63,12 +62,11 @@ export const content = {
         ["¿La alimentación está incluida?", "Se cobra por separado, salvo cuando contratas un paquete que incluye alimentación."],
         ["¿Puedo reservar mediante WhatsApp?", "Sí. Puedes consultar disponibilidad y solicitar una reserva directamente por WhatsApp."],
         ["¿Qué medios de pago reciben?", "Efectivo, transferencias bancarias y pagos mediante llaves Bre-B."],
-        ["¿Cuál es el horario de salida?", `${site.checkOut.confirmed ? `La salida es hasta ${checkout.es}.` : `El horario propuesto es hasta ${checkout.es}, por confirmar.`} Consulta directamente los horarios de llegada, las salidas tardías y las condiciones de tu estadía.`],
       ],
     },
     mapTitle: "Ubicación de Hospedaje ZD en Google Maps",
     reviews: { label: "Reseñas en Google", title: "¿Ya nos visitaste?", body: "Cuéntanos cómo fue tu visita. Tu opinión sincera sobre la atención, el alojamiento o la comida ayuda a otros viajeros a decidir dónde parar.", cta: "Escribir una reseña en Google" },
-    contact: { label: "Hablemos de tu viaje", title: "Tu próximo descanso está a un mensaje de distancia.", body: "Elige la habitación y el paquete que mejor se adapten a tu viaje. Escríbenos para confirmar tu estadía.", hours: "Atención 24 horas · Según disponibilidad", address: esLocation, calls: "Solo llamadas", messaging: "WhatsApp y cotizaciones" },
+    contact: { label: "Hablemos de tu viaje", title: "Tu próximo descanso está a un mensaje de distancia.", body: "Elige la habitación y el paquete que mejor se adapten a tu viaje. Escríbenos para confirmar tu estadía.", hours: "Atención 24 horas · Ingreso sujeto a disponibilidad", address: esLocation, calls: "Solo llamadas", messaging: "WhatsApp y cotizaciones" },
     footer: { body: `Alojamiento familiar sobre la vía hacia ${direction}, en ${locality}, ${region}.`, visit: "Explora", contact: "Contacto", rights: "Todos los derechos reservados.", services: "Habitaciones privadas · Wi-Fi · Parqueadero · Restaurante" },
   },
   en: {
@@ -85,6 +83,7 @@ export const content = {
     about: { label: "The property", title: "A place to rest before getting back on the road.", body: `Hospedaje ZD is a family-run guesthouse in ${locality}, ${region}. We’re right on the national highway, next to the ${landmark} service station, an easy stop for travelers, visitors and drivers crossing Colombia’s Caribbean coast.`, extra: "With private rooms, included parking and a restaurant on site, you can take a proper break without going out of your way.", caption: "Access to the guest rooms" },
     rooms: {
       label: "Private rooms", title: "Make yourself comfortable.", body: "Three ways to rest. Every room has a private bathroom, Wi-Fi, included parking and its own entrance off the hallway.",
+      bookRoom: "Book room", viewPhotos: "View photos",
       queen: { badge: "Recommended · Most comfortable", tagline: "Our largest and most comfortable room.", body: "Our largest room has a queen bed, its own air conditioning and a smart TV. A good choice when you want more room to unwind.", features: ["Queen bed", "Private A/C", "Smart TV", "Private bathroom", "Up to 2 guests"] },
       double: { badge: "Budget choice", tagline: "A private room at our lowest rate.", body: "A compact, practical option for solo travelers or couples, with a double bed, its own air conditioning and a wall fan.", features: ["Double bed", "Private A/C", "Wall fan", "Private bathroom", "Up to 2 guests"] },
       twin: { badge: "For travel companions", tagline: "Travel together, sleep in separate beds.", body: "Two separate beds, a floor fan and shared cooling from the Queen room, which can vary in intensity. There is no individual A/C unit.", features: ["Two beds", "Floor fan", "Shared cooling", "Private bathroom", "Up to 2 guests"] },
@@ -108,7 +107,7 @@ export const content = {
       label: "Before you arrive", title: "Frequently asked questions",
       items: [
         ["Where is Hospedaje ZD?", enLocation],
-        ["Can I arrive during the night?", "Yes. Reception is available 24 hours a day, subject to room availability."],
+        ["Can I arrive at any time?", "Yes. Reception is open 24 hours a day. Arrival is subject to room availability."],
         ["Do the rooms have private bathrooms?", "Yes. All three rooms have private bathrooms."],
         ["Is parking included?", `Yes. Parking is included for ${enVehicles}.`],
         ["Does every room have its own A/C?", "No. The Essential Double and Premium Queen rooms each have their own A/C. The Twin Comfort room has a floor fan and shared cooling."],
@@ -116,12 +115,11 @@ export const content = {
         ["Are meals included?", "Meals are charged separately unless you choose a package that includes them."],
         ["Can I book via WhatsApp?", "Yes. Message us directly to check availability and request a booking."],
         ["Which payment methods do you accept?", "Cash, bank transfers and payments using Bre-B keys."],
-        ["What time is check-out?", `${site.checkOut.confirmed ? `Check-out is by ${checkout.en}.` : `Proposed check-out is by ${checkout.en}; please confirm with us.`} Ask us about arrival times, late check-out and any other terms before you travel.`],
       ],
     },
     mapTitle: "Hospedaje ZD location on Google Maps",
     reviews: { label: "Google reviews", title: "Have you visited us?", body: "Tell us about your visit. An honest review of the service, rooms or food helps other travelers decide where to stop.", cta: "Write a Google review" },
-    contact: { label: "Let’s talk about your trip", title: "Your next rest stop is a message away.", body: "Choose the room and meal package that suit your trip, then contact us directly to confirm your stay.", hours: "24-hour reception · Subject to availability", address: enLocation, calls: "Calls only", messaging: "WhatsApp and quotes" },
+    contact: { label: "Let’s talk about your trip", title: "Your next rest stop is a message away.", body: "Choose the room and meal package that suit your trip, then contact us directly to confirm your stay.", hours: "24-hour reception · Arrival subject to availability", address: enLocation, calls: "Calls only", messaging: "WhatsApp and quotes" },
     footer: { body: `Family-run lodging on the road to ${direction}, in ${locality}, ${region}, Colombia.`, visit: "Explore", contact: "Contact", rights: "All rights reserved.", services: "Private rooms · Wi-Fi · Parking · On-site dining" },
   },
 };

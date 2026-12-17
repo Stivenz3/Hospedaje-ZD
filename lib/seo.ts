@@ -49,7 +49,6 @@ export function lodgingJson(locale: Locale) {
       image: [photos.sign, photos.queen2, photos.hallway1].map((photo) => `${origin}${photo.src}`),
     }),
     ...(site.maps && { hasMap: site.maps }),
-    ...(site.checkOut.confirmed && { checkoutTime: site.checkOut.time }),
     contactPoint: { "@type": "ContactPoint", telephone: `+${site.phoneDigits}` },
     petsAllowed: true,
     amenityFeature: t.benefits.filter((_, i) => [0, 2, 3, 4, 5].includes(i)).map(amenity),

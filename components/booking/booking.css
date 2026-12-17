@@ -12,6 +12,19 @@
   color: var(--muted);
 }
 
+.quote-room-selection {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 1rem;
+  padding: .35rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--cream);
+  font-size: .85rem;
+}
+.quote-room-selection svg { color: var(--accent); }
+
 .booking-quote-grid {
   display: grid;
   gap: 1rem;

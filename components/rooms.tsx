@@ -4,7 +4,7 @@ import { rates, type RoomId } from "@/config/rates";
 import type { Locale } from "@/config/site";
 import { content } from "@/dictionaries/site";
 import { formatCOP } from "@/lib/booking";
-import { RoomPhotos } from "./room-photos";
+import { RoomPhotoCard } from "./room-photos";
 import { SectionHeader } from "./ui";
 
 export function Rooms({ locale }: { locale: Locale }) {
@@ -19,10 +19,8 @@ export function Rooms({ locale }: { locale: Locale }) {
         {roomOrder.map((id) => {
           const room = t.rooms[id];
           const rate = rates.rooms[id];
-          return <article key={id} className={`room ${id === "queen" ? "room-featured" : ""}`}>
-            <RoomPhotos locale={locale} items={roomPhotos[id]}
-              sizes={id === "queen" ? "(max-width: 730px) 94vw, (max-width: 1350px) 49vw, 680px" : "(max-width: 620px) 94vw, (max-width: 1350px) 46vw, 640px"} />
-            <div className="room-copy">
+          return <RoomPhotoCard key={id} room={id} name={rate.name[locale]} locale={locale} items={roomPhotos[id]}
+              sizes={id === "queen" ? "(max-width: 730px) 94vw, (max-width: 1350px) 49vw, 680px" : "(max-width: 620px) 94vw, (max-width: 1350px) 46vw, 640px"}>
               <p className="room-badge">{room.badge}</p>
               <h3>{rate.name[locale]}</h3>
               <p className="room-tagline">{room.tagline}</p>
@@ -32,8 +30,7 @@ export function Rooms({ locale }: { locale: Locale }) {
                 {([1, 2] as const).map((n) => <div key={n}><dt>{n === 1 ? t.ui.one : t.ui.two}</dt><dd>{formatCOP(rate.nightly[n], locale)} <small>COP</small></dd></div>)}
               </dl>
               <p className="price-night">{t.ui.night}</p>
-            </div>
-          </article>;
+          </RoomPhotoCard>;
         })}
       </div>
       <a className="text-link rooms-quote" href="#cotizador">{t.ui.quote}<ArrowRight size={17} aria-hidden="true" /></a>

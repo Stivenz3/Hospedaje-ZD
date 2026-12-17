@@ -167,6 +167,8 @@ svg { flex-shrink: 0; }
 .room-prices dd { font-size: clamp(1rem, 2.3vw, 1.45rem); font-weight: 800; line-height: 1.25; }
 .room-prices small { font-size: .65em; }
 .price-night { margin-block: .25rem .85rem; }
+.room-actions { display: flex; flex-wrap: wrap; gap: .6rem; width: 100%; }
+.room-actions .button { flex: 1 1 10.5rem; min-height: 3rem; }
 .rooms-quote { margin-top: .9rem; }
 @media (min-width: 42rem) {
   .room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

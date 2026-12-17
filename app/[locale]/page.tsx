@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Packages } from "@/components/booking/packages";
 import { Quote } from "@/components/booking/quote";
+import { RoomSelectionProvider } from "@/components/booking/room-selection";
 import { Footer } from "@/components/footer";
 import { About, Hero } from "@/components/intro";
 import { Navigation } from "@/components/navigation";
@@ -25,10 +26,12 @@ export default async function Page({ params }: Props) {
     <main id="contenido" tabIndex={-1}>
       <Hero locale={locale} />
       <About locale={locale} />
-      <Rooms locale={locale} />
-      <Comparison locale={locale} />
-      <Packages locale={locale} />
-      <Quote locale={locale} />
+      <RoomSelectionProvider>
+        <Rooms locale={locale} />
+        <Comparison locale={locale} />
+        <Packages locale={locale} />
+        <Quote locale={locale} />
+      </RoomSelectionProvider>
       <Restaurant locale={locale} />
       <Services locale={locale} />
       <Location locale={locale} />

@@ -27,7 +27,7 @@ Para las pruebas de navegador, ejecuta `npx playwright install chromium` y deja 
 
 | Dato | Ubicación |
 | --- | --- |
-| Teléfono, WhatsApp, mapa, dirección, restaurante, capacidad, salida y RNT | `config/site.ts`. `phoneDigits` es el número para llamadas; `whatsappDigits` recibe mensajes y cotizaciones. Solo activa `checkOut.confirmed` cuando el horario sea definitivo. |
+| Teléfono, WhatsApp, mapa, dirección, restaurante, capacidad y RNT | `config/site.ts`. `phoneDigits` es el número para llamadas; `whatsappDigits` recibe mensajes y cotizaciones. |
 | Tarifa por habitación y ocupación, precios de comidas y composición de paquetes | `config/rates.ts`. Las tarifas base son por noche; los suplementos de los paquetes se derivan de las comidas incluidas. El cotizador multiplica por huéspedes y noches según corresponda. |
 | Textos, características, FAQ y metadatos | `dictionaries/site.ts` y `dictionaries/booking.ts`; edita `es` y `en`. Los nombres comerciales de habitaciones y paquetes están en `config/rates.ts`. |
 | Orden de habitaciones y selección de fotos | `config/editorial.ts`; visor de cada habitación en `components/room-photos.tsx`. |
@@ -53,7 +53,7 @@ Copia `.env.example` a `.env.local` solo si necesitas configurar valores.
 
 ## Preparar publicación
 
-1. Verifica los requisitos legales aplicables al alojamiento antes de lanzar. Confirma el RNT y los datos de formalización, el horario de salida y los horarios del restaurante. No hay fotos verificadas del restaurante; por ahora su sección es informativa.
+1. Verifica los requisitos legales aplicables al alojamiento antes de lanzar. Confirma el RNT, los datos de formalización y los horarios del restaurante. No hay fotos verificadas del restaurante; por ahora su sección es informativa.
 2. Revisa `git status`, añade los archivos del proyecto y `package-lock.json`, crea el primer commit y publica el repositorio desde tu cuenta. Conserva un respaldo separado de `imagenes/`.
 3. Importa el repositorio en Vercel con el preset de Next.js y configura el dominio. El plan contratado debe [permitir uso comercial](https://vercel.com/docs/limits/fair-use-guidelines).
 4. Configura `NEXT_PUBLIC_SITE_URL` para **Production**, junto con los valores confirmados. Vuelve a compilar tras modificarlos. No uses una URL de preview como dominio canónico.

@@ -38,7 +38,7 @@ export type QuoteDetails = Omit<BookingInput, "occupancy" | "room" | "packageId"
 
 function parseDay(value: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")) return null;
-  // Treat plain calendar dates as UTC for arithmetic, not as check-in instants.
+  // Use UTC only for calendar arithmetic; these dates do not represent times of day.
   const date = new Date(`${value}T00:00:00Z`);
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
     ? date.getTime()
