@@ -113,10 +113,13 @@ export function Contact({ locale }: { locale: Locale }) {
         </div>
       </div>
       <address>
-        <a href={site.telephone}>{site.phone}</a>
         <div>
-          <p>{t.contact.alternate}</p>
-          <a className="alternate-phone" href={site.alternateTelephone}>{site.alternatePhone}</a>
+          <p>{t.contact.calls}</p>
+          <a href={site.telephone}>{site.phone}</a>
+        </div>
+        <div>
+          <p>{t.contact.messaging}</p>
+          <span className="whatsapp-number">{site.whatsappPhone}</span>
         </div>
         <p><MapPin size={20} aria-hidden="true" />{t.contact.address}</p>
         <p><Clock3 size={20} aria-hidden="true" />{t.contact.hours}</p>

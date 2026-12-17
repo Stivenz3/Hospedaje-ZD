@@ -96,7 +96,7 @@ test("the WhatsApp utility encodes the localized inquiry as a single text parame
     const message = bookingMessage(estimate, locale);
     const url = new URL(whatsapp(message));
     assert.equal(url.origin, "https://wa.me");
-    assert.equal(url.pathname, "/573214329863");
+    assert.equal(url.pathname, "/573216704861");
     assert.deepEqual([...url.searchParams], [["text", message]]);
   }
 });

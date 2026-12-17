@@ -260,7 +260,7 @@ details[open] > summary svg { transform: rotate(180deg); }
 .contact .button-outline:hover { color: var(--ink); }
 .contact address { display: grid; gap: .75rem; padding: 0 0 0 1.1rem; border-left: 1px solid #a5b8b9; font-style: normal; }
 .contact address a { font: 650 clamp(1.75rem, 3.3vw, 2.65rem)/1 var(--display); }
-.contact address a.alternate-phone { display: inline-flex; align-items: center; min-height: 2.75rem; font: 750 1rem/1.2 var(--body); text-decoration: underline; text-underline-offset: .25em; }
+.contact address .whatsapp-number { display: block; margin-top: .2rem; font: 750 1rem/1.2 var(--body); }
 .contact address p { display: flex; gap: .5rem; color: var(--cream); font-size: .87rem; }
 .contact address svg { margin-top: .15rem; }
 @media (min-width: 48rem) { .contact-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); } }

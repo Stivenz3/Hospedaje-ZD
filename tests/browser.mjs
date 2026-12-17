@@ -134,7 +134,7 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
     const inquiry = new URL(await page.locator(".booking-summary a").getAttribute("href"));
     assert.equal(await page.locator('a[href^="https://wa.me"]').count(), 3);
-    assert.equal(inquiry.pathname, "/573214329863");
+    assert.equal(inquiry.pathname, "/573216704861");
     assert.match(inquiry.searchParams.get("text"), locale === "es" ? /Queen Premium[\s\S]*Amanecer ZD[\s\S]*Mascota: Sí/ : /Premium Queen Room[\s\S]*ZD Bed & Breakfast[\s\S]*Pet: Yes/);
     const location = page.locator("#ubicacion");
     const map = location.locator("iframe");
@@ -152,14 +152,17 @@ try {
     const reviews = page.locator("#resenas");
     assert.equal(await reviews.locator("a").getAttribute("href"), reviewUrl);
     assert.match(await reviews.locator("a").innerText(), locale === "es" ? /Escribir una reseña/ : /Write a Google review/);
-    const alternate = page.locator('#contacto a[href="tel:+573216704861"]');
-    assert.equal(await alternate.innerText(), "+57 321 670 4861");
-    assert.match(await alternate.locator("..").innerText(), locale === "es" ? /Solo llamadas/ : /Calls only/);
+    const contact = page.locator("#contacto address");
+    const calls = contact.locator('a[href="tel:+573214329863"]');
+    assert.equal(await calls.innerText(), "+57 321 432 9863");
+    assert.match(await calls.locator("..").innerText(), locale === "es" ? /Solo llamadas/ : /Calls only/);
+    assert.equal(await contact.locator(".whatsapp-number").innerText(), "+57 321 670 4861");
+    assert.equal(await page.locator('a[href="tel:+573216704861"]').count(), 0);
     await page.locator(".faq-list summary").last().click();
     assert.equal(await page.locator(".faq-list details").last().getAttribute("open"), "");
     assert.ok(await page.locator("a[href='tel:+573214329863']").count());
     assert.deepEqual(await page.locator('a[href^="https://wa.me"]').evaluateAll((links) => links
-      .filter((a) => new URL(a.href).pathname !== "/573214329863" || !new URL(a.href).searchParams.get("text"))
+      .filter((a) => new URL(a.href).pathname !== "/573216704861" || !new URL(a.href).searchParams.get("text"))
       .map((a) => a.href)), []);
     assert.deepEqual(await page.locator('a[href^="#"]').evaluateAll((links) => links
       .map((a) => a.hash.slice(1)).filter((hash) => !document.getElementById(hash))), []);

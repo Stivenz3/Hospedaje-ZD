@@ -68,7 +68,7 @@ export const content = {
     },
     mapTitle: "Ubicación de Hospedaje ZD en Google Maps",
     reviews: { label: "Reseñas en Google", title: "¿Ya nos visitaste?", body: "Cuéntanos cómo fue tu visita. Tu opinión sincera sobre la atención, el alojamiento o la comida ayuda a otros viajeros a decidir dónde parar.", cta: "Escribir una reseña en Google" },
-    contact: { label: "Hablemos de tu viaje", title: "Tu próximo descanso está a un mensaje de distancia.", body: "Elige la habitación y el paquete que mejor se adapten a tu viaje. Escríbenos para confirmar tu estadía.", hours: "Atención 24 horas · Según disponibilidad", address: esLocation, alternate: "Línea alterna · Solo llamadas" },
+    contact: { label: "Hablemos de tu viaje", title: "Tu próximo descanso está a un mensaje de distancia.", body: "Elige la habitación y el paquete que mejor se adapten a tu viaje. Escríbenos para confirmar tu estadía.", hours: "Atención 24 horas · Según disponibilidad", address: esLocation, calls: "Solo llamadas", messaging: "WhatsApp y cotizaciones" },
     footer: { body: `Alojamiento familiar sobre la vía hacia ${direction}, en ${locality}, ${region}.`, visit: "Explora", contact: "Contacto", rights: "Todos los derechos reservados.", services: "Habitaciones privadas · Wi-Fi · Parqueadero · Restaurante" },
   },
   en: {
@@ -121,7 +121,7 @@ export const content = {
     },
     mapTitle: "Hospedaje ZD location on Google Maps",
     reviews: { label: "Google reviews", title: "Have you visited us?", body: "Tell us about your visit. An honest review of the service, rooms or food helps other travelers decide where to stop.", cta: "Write a Google review" },
-    contact: { label: "Let’s talk about your trip", title: "Your next rest stop is a message away.", body: "Choose the room and meal package that suit your trip, then contact us directly to confirm your stay.", hours: "24-hour reception · Subject to availability", address: enLocation, alternate: "Alternate number · Calls only" },
+    contact: { label: "Let’s talk about your trip", title: "Your next rest stop is a message away.", body: "Choose the room and meal package that suit your trip, then contact us directly to confirm your stay.", hours: "24-hour reception · Subject to availability", address: enLocation, calls: "Calls only", messaging: "WhatsApp and quotes" },
     footer: { body: `Family-run lodging on the road to ${direction}, in ${locality}, ${region}, Colombia.`, visit: "Explore", contact: "Contact", rights: "All rights reserved.", services: "Private rooms · Wi-Fi · Parking · On-site dining" },
   },
 };

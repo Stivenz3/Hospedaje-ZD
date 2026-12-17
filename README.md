@@ -27,7 +27,7 @@ Para las pruebas de navegador, ejecuta `npx playwright install chromium` y deja 
 
 | Dato | Ubicación |
 | --- | --- |
-| Teléfono, WhatsApp, línea alterna, mapa, dirección, restaurante, capacidad, salida y RNT | `config/site.ts`. `phoneDigits` es el número principal y el único usado por WhatsApp; `alternatePhoneDigits` solo recibe enlaces de llamada. Solo activa `checkOut.confirmed` cuando el horario sea definitivo. |
+| Teléfono, WhatsApp, mapa, dirección, restaurante, capacidad, salida y RNT | `config/site.ts`. `phoneDigits` es el número para llamadas; `whatsappDigits` recibe mensajes y cotizaciones. Solo activa `checkOut.confirmed` cuando el horario sea definitivo. |
 | Tarifa por habitación y ocupación, precios de comidas y composición de paquetes | `config/rates.ts`. Las tarifas base son por noche; los suplementos de los paquetes se derivan de las comidas incluidas. El cotizador multiplica por huéspedes y noches según corresponda. |
 | Textos, características, FAQ y metadatos | `dictionaries/site.ts` y `dictionaries/booking.ts`; edita `es` y `en`. Los nombres comerciales de habitaciones y paquetes están en `config/rates.ts`. |
 | Orden de habitaciones y selección de fotos | `config/editorial.ts`; visor de cada habitación en `components/room-photos.tsx`. |
