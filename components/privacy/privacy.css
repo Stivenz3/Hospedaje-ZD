@@ -1,0 +1,76 @@
+html:has(.privacy-banner) {
+  --privacy-banner-max: min(13rem, 55dvh);
+  --privacy-clearance: calc(var(--privacy-banner-max) + max(.75rem, env(safe-area-inset-bottom)));
+  scroll-padding-bottom: var(--privacy-clearance);
+}
+.footer:has(~ .privacy-banner),
+.privacy-policy:has(~ .privacy-banner) { padding-bottom: max(4rem, var(--privacy-clearance)); }
+
+.privacy-banner,
+.privacy-dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: auto;
+  padding: clamp(.9rem, 3vw, 1.4rem);
+}
+
+.privacy-banner {
+  position: fixed;
+  z-index: 9;
+  inset-inline-start: max(.75rem, env(safe-area-inset-left));
+  inset-block-end: max(.75rem, env(safe-area-inset-bottom));
+  width: min(26rem, calc(100% - 1.5rem));
+  max-height: var(--privacy-banner-max);
+}
+
+.privacy-dialog {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+}
+
+.privacy-dialog::backdrop { background: #092f3c80; }
+.privacy-banner h2,
+.privacy-dialog h2 { font: 700 1.6rem/1.05 var(--display); }
+.privacy-banner p,
+.privacy-dialog p { color: var(--muted); font-size: .875rem; margin-top: .45rem; }
+.privacy-dialog .privacy-status { font-weight: 800; }
+
+.privacy-choices { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.privacy-choices .button { flex: 1 1 8.8rem; }
+.privacy-choices .button:hover { transform: none; }
+
+.privacy-link {
+  font-weight: 750;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.privacy-link:hover { color: var(--accent); }
+.privacy-banner .privacy-link { color: var(--accent); }
+button.privacy-link { min-height: 2.75rem; }
+.privacy-close { margin-top: .45rem; font-size: .85rem; }
+
+.footer .footer-privacy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  margin-top: 1rem;
+  font-size: .86rem;
+}
+.footer .footer-privacy a { min-height: 2.75rem; }
+.footer .footer-privacy + .footer-bottom { margin-top: .5rem; }
+
+.privacy-policy {
+  max-width: 49rem;
+  padding-block: clamp(1rem, 4vw, 3rem) clamp(4rem, 12vw, 8rem);
+}
+.privacy-policy-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.5rem; }
+.privacy-policy section { margin-top: 1.75rem; padding-top: 1.15rem; border-top: 1px solid var(--line); }
+.privacy-policy section h2 { font: 700 clamp(1.5rem, 4vw, 2rem)/1.1 var(--display); }
+.privacy-policy section p { color: var(--muted); margin-top: .65rem; }
+.privacy-policy section button { margin-top: .4rem; color: var(--accent); }

@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, Bath, BedDouble, CarFront, Clock3, MapPin, PawPr
 import { photos } from "@/config/photos";
 import type { Locale } from "@/config/site";
 import { content } from "@/dictionaries/site";
+import { AnalyticsLink } from "./analytics/actions";
 import { PhotoImage, SectionHeader } from "./ui";
 
 const benefitIcons = [Clock3, BedDouble, Bath, Wifi, CarFront, Utensils, PawPrint, MapPin];
@@ -17,7 +18,7 @@ export function Hero({ locale }: { locale: Locale }) {
           <h1 id="hero-title">{t.hero.title}<br /><em>{t.hero.accent}</em></h1>
           <p className="hero-intro">{t.hero.intro}</p>
           <div className="button-row sm:items-center">
-            <a className="button button-primary" href="#cotizador">{t.ui.quote}<ArrowRight size={16} aria-hidden="true" /></a>
+            <AnalyticsLink event="booking_click" locale={locale} source="hero" className="button button-primary" href="#cotizador">{t.ui.quote}<ArrowRight size={16} aria-hidden="true" /></AnalyticsLink>
             <a className="button button-outline" href="#habitaciones">{t.ui.explore}<ArrowDown size={16} aria-hidden="true" /></a>
           </div>
           <ul className="hero-facts">{t.hero.facts.map((fact, index) => {
@@ -27,7 +28,7 @@ export function Hero({ locale }: { locale: Locale }) {
         </div>
         <figure className="hero-figure">
           <div className="hero-photo media">
-            <PhotoImage photo={photos.sign} locale={locale} sizes="(max-width: 847px) 95vw, (max-width: 1550px) 50vw, 780px" position="42% 50%" preload />
+            <PhotoImage photo={photos.sign} locale={locale} sizes="(max-width: 847px) 91vw, (max-width: 1550px) 50vw, 780px" position="42% 50%" preload />
           </div>
           <figcaption><span><MapPin size={15} aria-hidden="true" />{t.hero.trail}</span><span>{t.hero.caption}</span></figcaption>
         </figure>

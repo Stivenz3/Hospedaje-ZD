@@ -3,6 +3,7 @@ import { restaurantPhotos } from "@/config/editorial";
 import { photos } from "@/config/photos";
 import { site, type Locale } from "@/config/site";
 import { content } from "@/dictionaries/site";
+import { AnalyticsLink } from "./analytics/actions";
 import { PhotoImage, SectionHeader, WhatsApp } from "./ui";
 
 export function Restaurant({ locale }: { locale: Locale }) {
@@ -55,7 +56,9 @@ export function Location({ locale }: { locale: Locale }) {
       <div>
         <SectionHeader label={t.location.label} title={t.location.title} body={t.location.body} id="location-title" />
         <ul className="location-list">{t.location.items.map((item) => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul>
-        <a className="button button-outline" href={site.maps} target="_blank" rel="noopener noreferrer"><MapPin size={17} aria-hidden="true" />{t.ui.maps}<ArrowUpRight size={15} aria-hidden="true" /></a>
+        <AnalyticsLink event="directions_click" locale={locale} source="location" className="button button-outline" href={site.maps} target="_blank" rel="noopener noreferrer">
+          <MapPin size={17} aria-hidden="true" />{t.ui.maps}<ArrowUpRight size={15} aria-hidden="true" />
+        </AnalyticsLink>
       </div>
       <div className="location-map">
         <iframe title={t.mapTitle} src={site.mapsEmbed} width={600} height={450}
@@ -70,7 +73,7 @@ export function Corporate({ locale }: { locale: Locale }) {
   return <section className="corporate" id="empresas" aria-labelledby="corporate-title">
     <div className="shell">
       <SectionHeader label={t.corporate.label} title={t.corporate.title} body={t.corporate.body} id="corporate-title" />
-      <WhatsApp message={t.messages.corporate} variant="light">{t.corporate.cta}</WhatsApp>
+      <WhatsApp message={t.messages.corporate} locale={locale} source="corporate" variant="light">{t.corporate.cta}</WhatsApp>
     </div>
   </section>;
 }
@@ -94,9 +97,9 @@ export function Reviews({ locale }: { locale: Locale }) {
   return <section className="reviews" id="resenas" aria-labelledby="reviews-title">
     <div className="shell reviews-grid">
       <SectionHeader label={t.label} title={t.title} body={t.body} id="reviews-title" />
-      <a className="button button-outline" href={site.googleReviewUrl} target="_blank" rel="noopener noreferrer">
+      <AnalyticsLink event="review_click" locale={locale} source="reviews" className="button button-outline" href={site.googleReviewUrl} target="_blank" rel="noopener noreferrer">
         {t.cta}<ArrowUpRight size={15} aria-hidden="true" />
-      </a>
+      </AnalyticsLink>
     </div>
   </section>;
 }
@@ -108,14 +111,14 @@ export function Contact({ locale }: { locale: Locale }) {
       <div>
         <SectionHeader label={t.contact.label} title={t.contact.title} body={t.contact.body} id="contact-title" />
         <div className="button-row">
-          <WhatsApp message={t.messages.general} variant="light">{t.ui.whatsapp}</WhatsApp>
-          <a className="button button-outline" href={site.telephone}><Phone size={17} aria-hidden="true" />{t.ui.call}</a>
+          <WhatsApp message={t.messages.general} locale={locale} source="contact" variant="light">{t.ui.whatsapp}</WhatsApp>
+          <AnalyticsLink event="phone_click" locale={locale} source="contact" className="button button-outline" href={site.telephone}><Phone size={17} aria-hidden="true" />{t.ui.call}</AnalyticsLink>
         </div>
       </div>
       <address>
         <div>
           <p>{t.contact.calls}</p>
-          <a href={site.telephone}>{site.phone}</a>
+          <AnalyticsLink event="phone_click" locale={locale} source="contact" href={site.telephone} data-clarity-mask="true">{site.phone}</AnalyticsLink>
         </div>
         <div>
           <p>{t.contact.messaging}</p>

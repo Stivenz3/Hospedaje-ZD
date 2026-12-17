@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import type { Locale } from "@/config/site";
 import { anchors, content } from "@/dictionaries/site";
+import { AnalyticsLink } from "./analytics/actions";
 import { Brand, Language } from "./ui";
 
 export function Navigation({ locale }: { locale: Locale }) {
@@ -29,7 +30,7 @@ export function Navigation({ locale }: { locale: Locale }) {
     }
   }
   const links = anchors.map((slug, index) => <a key={slug} href={`#${slug}`} onClick={() => followAnchor(slug)}>{t.nav[index]}</a>);
-  const quoteLink = <a className="button button-primary" href="#cotizador" onClick={() => followAnchor("cotizador")}>{t.ui.quote}</a>;
+  const quoteLink = <AnalyticsLink event="booking_click" locale={locale} source="navigation" className="button button-primary" href="#cotizador" onClick={() => followAnchor("cotizador")}>{t.ui.quote}</AnalyticsLink>;
 
   return <>
     <a className="skip-link" href="#contenido">{t.ui.skip}</a>

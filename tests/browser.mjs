@@ -4,7 +4,8 @@ import { join } from "node:path";
 import { chromium } from "playwright";
 
 const base = process.env.TEST_BASE_URL ?? "http://localhost:3000";
-const deployedOrigin = process.env.TEST_SITE_ORIGIN;
+const officialOrigin = "https://hospedaje-zd.vercel.app";
+const deployedOrigin = process.env.TEST_NON_INDEXABLE === "1" ? undefined : process.env.TEST_SITE_ORIGIN ?? officialOrigin;
 const mapsUrl = process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL || "https://maps.app.goo.gl/ZB8d3oVMNxid4fW67";
 const reviewUrl = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL || "https://g.page/r/CabnxlO7hqLJEAE/review";
 const screenshotDir = process.env.TEST_SCREENSHOTS;
@@ -27,6 +28,8 @@ try {
     assert.equal(await page.locator("html").getAttribute("lang"), locale === "es" ? "es-CO" : "en");
     assert.equal(await page.locator("h1").count(), 1);
     assert.match(await page.locator("h1").innerText(), locale === "es" ? /Tu descanso/ : /A good night’s rest/);
+    assert.equal(await page.locator(".hero-photo img").getAttribute("fetchpriority"), "high");
+    assert.equal(await page.locator("body").getAttribute("data-clarity-mask"), "true");
     const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     assert.equal(schema["@type"], "LodgingBusiness");
     assert.equal(schema.telephone, "+573214329863");
@@ -102,7 +105,14 @@ try {
       assert.equal(await dialog.getAttribute("id"), `room-photos-${id}`);
       assert.equal(await page.locator("dialog[open]").count(), 1);
       assert.match(await dialog.locator(".lightbox-controls p").innerText(), new RegExp(`1 / ${count}`));
-      await dialog.locator(".lightbox-controls button").last().tap();
+      if (i === 2) {
+        await dialog.locator("figure").evaluate((figure) => {
+          const start = new Touch({ identifier: 1, target: figure, clientX: 240, clientY: 350 });
+          const end = new Touch({ identifier: 1, target: figure, clientX: 120, clientY: 355 });
+          figure.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [start] }));
+          figure.dispatchEvent(new TouchEvent("touchend", { bubbles: true, changedTouches: [end] }));
+        });
+      } else await dialog.locator(".lightbox-controls button").last().tap();
       assert.match(await dialog.locator(".lightbox-controls p").innerText(), new RegExp(`2 / ${count}`));
       await page.keyboard.press("ArrowLeft");
       await page.keyboard.press("ArrowLeft");
@@ -176,7 +186,11 @@ try {
       await page.locator("#cotizador .booking-quote-grid").screenshot({ path: join(screenshotDir, "cotizador-390.png") });
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
-    const inquiry = new URL(await page.locator(".booking-summary a").getAttribute("href"));
+    const quoteLink = page.locator(".booking-summary a");
+    assert.equal(await quoteLink.getAttribute("href"), "https://wa.me/573216704861");
+    await page.evaluate(() => { window.open = (url) => { window.__openedQuote = url; return null; }; });
+    await quoteLink.click();
+    const inquiry = new URL(await page.evaluate(() => window.__openedQuote));
     assert.equal(await page.locator('a[href^="https://wa.me"]').count(), 3);
     assert.equal(inquiry.pathname, "/573216704861");
     assert.match(inquiry.searchParams.get("text"), locale === "es" ? /Queen Premium[\s\S]*Amanecer ZD[\s\S]*Mascota: Sí/ : /Premium Queen Room[\s\S]*ZD Bed & Breakfast[\s\S]*Pet: Yes/);
@@ -206,7 +220,7 @@ try {
     assert.equal(await page.locator(".faq-list details").last().getAttribute("open"), "");
     assert.ok(await page.locator("a[href='tel:+573214329863']").count());
     assert.deepEqual(await page.locator('a[href^="https://wa.me"]').evaluateAll((links) => links
-      .filter((a) => new URL(a.href).pathname !== "/573216704861" || !new URL(a.href).searchParams.get("text"))
+      .filter((a) => new URL(a.href).pathname !== "/573216704861" || new URL(a.href).search)
       .map((a) => a.href)), []);
     assert.deepEqual(await page.locator('a[href^="#"]').evaluateAll((links) => links
       .map((a) => a.hash.slice(1)).filter((hash) => !document.getElementById(hash))), []);
@@ -217,7 +231,12 @@ try {
       assert.ok(await img.evaluate((el) => el.naturalWidth > 0));
     }
     await page.locator(".site-header .languages a").filter({ hasText: locale === "es" ? "EN" : "ES" }).click();
-    await page.waitForURL(`${base}/${locale === "es" ? "en" : "es"}`);
+    const other = locale === "es" ? "en" : "es";
+    await page.waitForURL(`${base}/${other}`);
+    await page.locator(`footer a[href="/${other}/privacidad"]`).click();
+    await page.waitForURL(`${base}/${other}/privacidad`);
+    assert.equal(await page.locator("h1").innerText(), other === "es" ? "Política de privacidad" : "Privacy policy");
+    assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /noindex/);
     await page.close();
   }
   const root = await fetch(`${base}/`, { redirect: "manual" });
@@ -235,6 +254,7 @@ try {
   assert.match(robotsText, /^Allow: \/$/m);
   const sitemap = await fetch(`${base}/sitemap.xml`, { redirect: "manual" });
   assert.equal(sitemap.status, 200);
+  assert.match(sitemap.headers.get("content-type"), /(?:application|text)\/xml\b/);
   const xml = await sitemap.text();
   if (deployedOrigin) {
     assert.ok(robotsText.includes(`${deployedOrigin}/sitemap.xml`));
@@ -243,7 +263,8 @@ try {
     assert.ok(xml.includes('hreflang="x-default"'));
   } else {
     assert.ok(!robotsText.includes("Sitemap:"));
-    assert.ok(!xml.includes("<loc>"));
+    assert.ok(xml.includes(`<loc>${officialOrigin}/es</loc>`));
+    assert.ok(xml.includes(`<loc>${officialOrigin}/en</loc>`));
   }
   assert.deepEqual(errors, []);
   console.log(`Browser OK: /es and /en at ${widths.join(", ")}px, reduced motion, keyboard, room photos, images, estimates, WhatsApp and SEO.`);

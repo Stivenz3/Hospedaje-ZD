@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { packageIds, rates, roomIds, type Occupancy, type PackageId, type RoomId } from "@/config/rates";
-import { whatsapp, type Locale } from "@/config/site";
+import type { Locale } from "@/config/site";
 import { booking } from "@/dictionaries/booking";
+import { canTrackAnalytics, trackAnalytics } from "@/lib/analytics";
 import { bookingMessage, calculateQuote, formatCOP, nightlyRate, queenUpgrade, type BookingInput } from "@/lib/booking";
 import { useRoomSelection } from "./room-selection";
+import { WhatsAppLink } from "../analytics/actions";
 
 type Field = Exclude<keyof BookingInput, "pet">;
 const fields: Field[] = ["arrival", "departure", "occupancy", "room", "packageId"];
@@ -27,6 +29,34 @@ export function Quote({ locale }: { locale: Locale }) {
   const money = (amount: number) => formatCOP(amount, locale);
   const breakfastExtra = nightlyRate(room, occupancy, "breakfast") - nightlyRate(room, occupancy, "road");
   const queenExtra = quote && room !== "queen" ? queenUpgrade(room, occupancy, quote.nights) : null;
+  const lastTracked = useRef<string | undefined>(undefined);
+  const nights = quote?.nights;
+  const total = quote?.total;
+
+  useEffect(() => {
+    if (nights === undefined || total === undefined || !canTrackAnalytics()) return;
+    const signature = `${room}:${packageId}:${occupancy}:${nights}:${total}`;
+    if (signature === lastTracked.current) return;
+    const timer = window.setTimeout(() => {
+      if (trackAnalytics("quote_calculated", {
+        language: locale, source_section: "quote", room_id: room, package_id: packageId,
+        guest_count: occupancy, nights, estimated_value: total, currency: "COP",
+      })) lastTracked.current = signature;
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [locale, room, packageId, occupancy, nights, total]);
+
+  function chooseRoom(id: RoomId) {
+    if (id === room) return;
+    setRoom(id);
+    trackAnalytics("room_selected", { language: locale, source_section: "quote", room_id: id, guest_count: occupancy });
+  }
+
+  function choosePackage(id: PackageId) {
+    if (id === packageId) return;
+    setPackage(id);
+    trackAnalytics("package_selected", { language: locale, source_section: "quote", package_id: id, room_id: room, guest_count: occupancy });
+  }
 
   function visibleError(field: Field) {
     if (result.ok || (!submitted && !touched[field])) return;
@@ -58,13 +88,13 @@ export function Quote({ locale }: { locale: Locale }) {
   }
 
   function applyUpgrade(field: "room" | "packageId") {
-    if (field === "room") setRoom("queen");
-    else setPackage("breakfast");
+    if (field === "room") chooseRoom("queen");
+    else choosePackage("breakfast");
     document.getElementById(`quote-${field}`)?.focus();
   }
 
   return (
-    <section className="section booking-quote" id="cotizador" tabIndex={-1} aria-labelledby="quote-title">
+    <section className="section booking-quote" id="cotizador" tabIndex={-1} aria-labelledby="quote-title" data-clarity-mask="true">
       <div className="shell">
         <header className="booking-heading">
           <p className="eyebrow">{copy.quoteEyebrow}</p>
@@ -75,7 +105,7 @@ export function Quote({ locale }: { locale: Locale }) {
           <Check size={16} aria-hidden="true" /> <span>{copy.selectedRoom}: <strong>{rates.rooms[room].name[locale]}</strong></span>
         </p>
         <div className="booking-quote-grid">
-          <form className="booking-panel booking-form" onSubmit={submit} noValidate>
+          <form className="booking-panel booking-form" onSubmit={submit} noValidate data-clarity-mask="true">
             <div className="booking-date-grid">
               <div className="booking-field">
                 <label htmlFor="quote-arrival">{copy.arrival}</label>
@@ -105,7 +135,7 @@ export function Quote({ locale }: { locale: Locale }) {
               <div className="booking-field">
                 <label htmlFor="quote-room">{copy.room}</label>
                 <select {...inputA11y("room")} value={room}
-                  onChange={(event) => setRoom(event.target.value as RoomId)}>
+                  onChange={(event) => chooseRoom(event.target.value as RoomId)}>
                   {roomIds.map((id) => <option key={id} value={id}>{rates.rooms[id].name[locale]}</option>)}
                 </select>
                 {errorText("room")}
@@ -114,7 +144,7 @@ export function Quote({ locale }: { locale: Locale }) {
             <div className="booking-field">
               <label htmlFor="quote-packageId">{copy.package}</label>
               <select {...inputA11y("packageId", "quote-package-details")} className="quote-package-select" value={packageId}
-                onChange={(event) => setPackage(event.target.value as PackageId)}>
+                onChange={(event) => choosePackage(event.target.value as PackageId)}>
                 {packageIds.map((id) => {
                   const plan = rates.packages[id];
                   const summary = plan.meals.map((meal) => rates.meals[meal].name[locale].toLocaleLowerCase(locale)).join(" + ") || copy.roomOnly;
@@ -173,8 +203,10 @@ export function Quote({ locale }: { locale: Locale }) {
               </div>
             )}
             {quote && (
-              <a className="button button-primary booking-cta" href={whatsapp(bookingMessage(quote, locale))}
-                target="_blank" rel="noopener noreferrer">{copy.askAvailability}</a>
+              <WhatsAppLink className="button button-primary booking-cta" message={bookingMessage(quote, locale)} telemetry={{
+                language: locale, source_section: "quote", room_id: room, package_id: packageId,
+                guest_count: occupancy, nights: quote.nights, estimated_value: quote.total, currency: "COP",
+              }}>{copy.askAvailability}</WhatsAppLink>
             )}
             <p className="booking-fine">{copy.estimateNote}</p>
           </aside>

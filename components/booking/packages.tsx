@@ -4,6 +4,7 @@ import { useState } from "react";
 import { mealIds, packageIds, rates, roomIds, type Occupancy, type PackageId } from "@/config/rates";
 import type { Locale } from "@/config/site";
 import { booking } from "@/dictionaries/booking";
+import { trackAnalytics } from "@/lib/analytics";
 import { formatCOP, nightlyRate } from "@/lib/booking";
 
 export function Packages({ locale }: { locale: Locale }) {
@@ -33,7 +34,11 @@ export function Packages({ locale }: { locale: Locale }) {
         </div>
         <div className="package-browser">
           <div className="package-options" role="group" aria-label={copy.packageChoice}>
-            {packageIds.map((id, i) => <button type="button" key={id} aria-pressed={id === selection} onClick={() => setSelection(id)}>
+            {packageIds.map((id, i) => <button type="button" key={id} aria-pressed={id === selection} onClick={() => {
+              if (id === selection) return;
+              setSelection(id);
+              trackAnalytics("package_selected", { language: locale, source_section: "packages", package_id: id, guest_count: occupancy });
+            }}>
               <span aria-hidden="true">0{i + 1}</span>{rates.packages[id].name[locale]}
             </button>)}
           </div>

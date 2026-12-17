@@ -13,10 +13,13 @@ function httpsUrl(value: string | undefined) {
   }
 }
 
+export const productionSiteUrl = "https://hospedaje-zd.vercel.app";
 const publicUrl = httpsUrl(process.env.NEXT_PUBLIC_SITE_URL);
 export const siteUrl = publicUrl && publicUrl.pathname === "/" && !publicUrl.search && !publicUrl.hash
-  ? publicUrl.origin : undefined;
-export const indexable = Boolean(siteUrl) && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
+  ? publicUrl.origin : productionSiteUrl;
+export const isProductionBuild = process.env.NODE_ENV === "production" &&
+  (process.env.VERCEL_TARGET_ENV ?? process.env.VERCEL_ENV ?? "production") === "production";
+export const indexable = isProductionBuild;
 
 function formatPhone(digits: string) {
   return `+${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5, 8)} ${digits.slice(8)}`;

@@ -4,6 +4,7 @@ import { rates, type RoomId } from "@/config/rates";
 import type { Locale } from "@/config/site";
 import { content } from "@/dictionaries/site";
 import { formatCOP } from "@/lib/booking";
+import { AnalyticsLink } from "./analytics/actions";
 import { RoomPhotoCard } from "./room-photos";
 import { SectionHeader } from "./ui";
 
@@ -33,7 +34,7 @@ export function Rooms({ locale }: { locale: Locale }) {
           </RoomPhotoCard>;
         })}
       </div>
-      <a className="text-link rooms-quote" href="#cotizador">{t.ui.quote}<ArrowRight size={17} aria-hidden="true" /></a>
+      <AnalyticsLink event="booking_click" locale={locale} source="rooms" className="text-link rooms-quote" href="#cotizador">{t.ui.quote}<ArrowRight size={17} aria-hidden="true" /></AnalyticsLink>
     </div>
   </section>;
 }

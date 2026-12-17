@@ -222,6 +222,7 @@ svg { flex-shrink: 0; }
 .lightbox::backdrop { background: #041a22e9; }
 .lightbox-inner { display: grid; justify-items: center; gap: .35rem; }
 .lightbox-close { justify-self: end; }
+.lightbox figure { touch-action: pan-y pinch-zoom; }
 .lightbox figure img { max-height: 75dvh; width: auto; max-width: 100%; object-fit: contain; }
 .lightbox-controls { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .55rem; }
 .lightbox-controls p { font-size: .83rem; text-align: center; }

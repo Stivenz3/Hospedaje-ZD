@@ -1,8 +1,11 @@
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
+import { PrivacyProvider } from "@/components/privacy/consent";
+import { getAnalyticsConfig } from "@/config/analytics";
 import { isLocale, languageTags, locales } from "@/config/site";
 import "../globals.css";
 import "@/components/booking/booking.css";
+import "@/components/privacy/privacy.css";
 
 const manrope = localFont({
   src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
@@ -24,5 +27,7 @@ export const dynamicParams = false;
 export default async function Layout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <html lang={languageTags[locale]} className={`${manrope.variable} ${cormorant.variable}`}><body>{children}</body></html>;
+  return <html lang={languageTags[locale]} className={`${manrope.variable} ${cormorant.variable}`}>
+    <body data-clarity-mask="true"><PrivacyProvider locale={locale} config={getAnalyticsConfig()}>{children}</PrivacyProvider></body>
+  </html>;
 }
