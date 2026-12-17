@@ -252,9 +252,7 @@ details[open] > summary svg { transform: rotate(180deg); }
 @media (min-width: 48rem) { .faq-grid { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); } }
 .reviews { background: var(--cream); padding-block: clamp(2.5rem, 5.5vw, 4.75rem); }
 .reviews-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.1rem 2.5rem; }
-.reviews-grid > div { max-width: 19rem; }
 .reviews .section-title { font-size: clamp(2.65rem, 5vw, 4.2rem); }
-.reviews-help { margin-top: .55rem; font-size: .85rem; color: var(--muted); }
 .contact { background: var(--petrol); color: var(--white); }
 .contact-grid { display: grid; align-items: end; gap: 1.75rem 3rem; }
 .contact .button-row { margin-top: 1.4rem; }

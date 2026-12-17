@@ -40,7 +40,7 @@ Copia `.env.example` a `.env.local` solo si necesitas configurar valores.
 
 - `NEXT_PUBLIC_SITE_URL`: origen HTTPS definitivo, sin rutas. Activa canonicals, hreflang, las imágenes sociales absolutas y el sitemap con URLs. Sin origen válido, o en previews de Vercel, el HTML tiene `noindex`, no publica canonicals y el sitemap no enumera páginas.
 - `NEXT_PUBLIC_GOOGLE_MAPS_URL`: reemplazo opcional del enlace público configurado. Si cambia la ficha, actualiza también `mapsEmbed` en `config/site.ts`.
-- `NEXT_PUBLIC_GOOGLE_REVIEW_URL`: enlace directo que genera el Perfil de Empresa de Google en **Leer reseñas → Conseguir más reseñas**. Si no se configura, el botón abre la ficha en Maps y explica cómo escribir la reseña allí.
+- `NEXT_PUBLIC_GOOGLE_REVIEW_URL`: reemplazo opcional del enlace directo de reseñas ya configurado. Puedes obtener otro desde **Leer reseñas → Consigue más reseñas** en el Perfil de Empresa.
 - `GOOGLE_SITE_VERIFICATION`: valor opcional de la meta etiqueta de Google Search Console.
 
 ## Arquitectura y optimización
@@ -53,7 +53,7 @@ Copia `.env.example` a `.env.local` solo si necesitas configurar valores.
 
 ## Preparar publicación
 
-1. Verifica los requisitos legales aplicables al alojamiento antes de lanzar. Confirma el RNT y los datos de formalización, el horario de salida y los horarios del restaurante. De forma opcional, configura el enlace directo de reseñas. No hay fotos verificadas del restaurante; por ahora su sección es informativa.
+1. Verifica los requisitos legales aplicables al alojamiento antes de lanzar. Confirma el RNT y los datos de formalización, el horario de salida y los horarios del restaurante. No hay fotos verificadas del restaurante; por ahora su sección es informativa.
 2. Revisa `git status`, añade los archivos del proyecto y `package-lock.json`, crea el primer commit y publica el repositorio desde tu cuenta. Conserva un respaldo separado de `imagenes/`.
 3. Importa el repositorio en Vercel con el preset de Next.js y configura el dominio. El plan contratado debe [permitir uso comercial](https://vercel.com/docs/limits/fair-use-guidelines).
 4. Configura `NEXT_PUBLIC_SITE_URL` para **Production**, junto con los valores confirmados. Vuelve a compilar tras modificarlos. No uses una URL de preview como dominio canónico.

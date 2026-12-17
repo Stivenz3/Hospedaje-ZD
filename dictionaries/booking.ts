@@ -21,7 +21,7 @@ export const booking = {
     nights: (count: number) => `${count} ${count === 1 ? "noche" : "noches"}`,
     perNight: "por noche",
     forStay: "por toda la estadía",
-    breakfastTip: (price: string) => `Empieza el día con desayuno · referencia de ${price} COP por persona.`,
+    breakfastTip: (price: string) => `Empieza el día con desayuno · ${price} COP por persona.`,
     breakfastAction: "Elegir paquete con desayuno",
     queenTip: "Más espacio, cama Queen, aire independiente y Smart TV.",
     queenAction: "Cambiar a Queen",
@@ -38,7 +38,6 @@ export const booking = {
       full: "Una noche de alojamiento, desayuno, almuerzo y cena por huésped.",
     },
     mealsTitle: "Comidas por separado",
-    breakfastMax: "hasta",
     mealsNote: "Precios habituales en COP por persona. Confirma opciones y precios con el hospedaje.",
     errors: {
       arrivalRequired: "Elige la fecha de llegada.",
@@ -85,7 +84,7 @@ export const booking = {
     nights: (count: number) => `${count} ${count === 1 ? "night" : "nights"}`,
     perNight: "per night",
     forStay: "for the whole stay",
-    breakfastTip: (price: string) => `Start your day with breakfast · estimated at ${price} COP per guest.`,
+    breakfastTip: (price: string) => `Start your day with breakfast · ${price} COP per guest.`,
     breakfastAction: "Choose Bed & Breakfast",
     queenTip: "More room, a queen bed, your own A/C and a smart TV.",
     queenAction: "Switch to Queen",
@@ -102,7 +101,6 @@ export const booking = {
       full: "One night’s accommodation plus breakfast, lunch and dinner for each guest.",
     },
     mealsTitle: "Meals sold separately",
-    breakfastMax: "up to",
     mealsNote: "Typical prices in COP per person. Please confirm options and prices with us.",
     errors: {
       arrivalRequired: "Choose a check-in date.",

@@ -6,7 +6,7 @@ import { chromium } from "playwright";
 const base = process.env.TEST_BASE_URL ?? "http://localhost:3000";
 const deployedOrigin = process.env.TEST_SITE_ORIGIN;
 const mapsUrl = process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL || "https://maps.app.goo.gl/ZB8d3oVMNxid4fW67";
-const reviewUrl = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL;
+const reviewUrl = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL || "https://g.page/r/CabnxlO7hqLJEAE/review";
 const screenshotDir = process.env.TEST_SCREENSHOTS;
 const browser = await chromium.launch({ executablePath: process.env.TEST_CHROMIUM });
 const errors = [];
@@ -84,14 +84,18 @@ try {
     assert.equal(await page.locator("#galeria, a[href='#galeria']").count(), 0);
     assert.deepEqual(await page.locator(".hero-copy .button-row a").evaluateAll((links) => links.map((a) => a.hash)),
       ["#cotizador", "#habitaciones"]);
-    await page.locator(".room-photo").last().click();
-    await dialog.waitFor();
-    await dialog.locator(".lightbox-close").click();
-    await dialog.waitFor({ state: "hidden" });
+    for (const i of [1, 2]) {
+      await page.locator(".room-photo").nth(i).click();
+      await dialog.waitFor();
+      assert.match(await dialog.locator(".lightbox-controls p").innerText(), /1 \/ 4/);
+      await dialog.locator(".lightbox-close").click();
+      await dialog.waitFor({ state: "hidden" });
+    }
 
     await page.locator("#packages-occupancy").selectOption("2");
     await page.locator(".package-options button").last().click();
     assert.match(await page.locator(".package-result").innerText(), /210[.,]000/);
+    assert.equal(await page.locator(".booking-meals dd").first().innerText(), locale === "es" ? "$13.000" : "$13,000");
     const packageSelect = page.locator("#quote-packageId");
     const packageDetails = page.locator("#quote-package-details");
     const meals = locale === "es" ? ["sin comidas", "desayuno", "cena \\+ desayuno", "desayuno \\+ almuerzo \\+ cena"]
@@ -140,9 +144,14 @@ try {
     assert.equal(`${embed.origin}${embed.pathname}`, "https://www.google.com/maps/embed");
     assert.match(embed.searchParams.get("pb"), /0x8e58e51de2df8703:0xc9a286bb53c6e7a6.*Hospedaje ZD/);
     assert.equal(await location.locator("a").getAttribute("href"), mapsUrl);
+    assert.match(await location.innerText(), locale === "es" ? /San Onofre–Cartagena.*Terpel.*mismo lado/ : /San Onofre toward Cartagena.*Terpel.*same side/);
+    const vehicles = locale === "es" ? /motos, carros, camionetas y furgones pequeños/ : /motorcycles, cars, pickup trucks and small cargo vans/;
+    assert.match(await location.locator(".location-list").innerText(), vehicles);
+    assert.match(await page.locator("#servicios .parking").innerText(), vehicles);
+    assert.match(await page.locator(".faq-list details p").nth(3).textContent(), vehicles);
     const reviews = page.locator("#resenas");
-    assert.equal(await reviews.locator("a").getAttribute("href"), reviewUrl || mapsUrl);
-    assert.equal(await reviews.locator(".reviews-help").count(), reviewUrl ? 0 : 1);
+    assert.equal(await reviews.locator("a").getAttribute("href"), reviewUrl);
+    assert.match(await reviews.locator("a").innerText(), locale === "es" ? /Escribir una reseña/ : /Write a Google review/);
     const alternate = page.locator('#contacto a[href="tel:+573216704861"]');
     assert.equal(await alternate.innerText(), "+57 321 670 4861");
     assert.match(await alternate.locator("..").innerText(), locale === "es" ? /Solo llamadas/ : /Calls only/);

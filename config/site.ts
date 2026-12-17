@@ -32,7 +32,7 @@ export const site = {
   get alternateTelephone() { return `tel:+${this.alternatePhoneDigits}`; },
   maps: httpsUrl(process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL)?.href ?? "https://maps.app.goo.gl/ZB8d3oVMNxid4fW67",
   mapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3932.247288907135!2d-75.52217292497232!3d9.745108590347431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e58e51de2df8703%3A0xc9a286bb53c6e7a6!2sHospedaje%20ZD!5e0!3m2!1ses-419!2sco!4v1797462920998!5m2!1ses-419!2sco",
-  googleReviewUrl: httpsUrl(process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL)?.href,
+  googleReviewUrl: httpsUrl(process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL)?.href ?? "https://g.page/r/CabnxlO7hqLJEAE/review",
   address: { neighborhood: "Manga", locality: "San Onofre", region: "Sucre", country: "CO", landmark: "Terpel", direction: "Cartagena" },
   restaurant: "Restaurante y Asadero Mi Llanerita",
   capacity: 6,

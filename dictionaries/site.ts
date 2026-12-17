@@ -3,8 +3,12 @@ import { site } from "@/config/site";
 const { neighborhood, locality, region, landmark, direction } = site.address;
 const checkout = site.checkOut.time === "12:00" ? { es: "las 12:00 del mediodía", en: "12:00 noon" } :
   { es: `las ${site.checkOut.time}`, en: site.checkOut.time };
-const esLocation = `Barrio ${neighborhood}, ${locality}, ${region}. Sobre la vía nacional hacia ${direction}, junto a la estación de servicio ${landmark}.`;
-const enLocation = `${neighborhood} neighborhood, ${locality}, ${region}, Colombia. On the national highway toward ${direction}, next to the ${landmark} service station.`;
+const esRoad = `Sobre la vía nacional en sentido ${locality}–${direction}, junto a la estación de servicio ${landmark}, en el mismo lado de la vía.`;
+const enRoad = `On the national highway from ${locality} toward ${direction}, next to the ${landmark} service station on the same side of the road.`;
+const esLocation = `Barrio ${neighborhood}, ${locality}, ${region}. ${esRoad}`;
+const enLocation = `${neighborhood} neighborhood, ${locality}, ${region}, Colombia. ${enRoad}`;
+const esVehicles = "motos, carros, camionetas y furgones pequeños";
+const enVehicles = "motorcycles, cars, pickup trucks and small cargo vans";
 
 export const anchors = ["inicio", "habitaciones", "paquetes", "servicios", "ubicacion"];
 export const content = {
@@ -42,10 +46,10 @@ export const content = {
     restaurant: { label: "Alojamiento y alimentación", title: "Descansa bien. Come bien.", body: `En nuestras instalaciones también encontrarás el ${site.restaurant}. Puedes contratar un paquete de alimentación o pedir tus comidas por separado.`, meals: ["Desayunos", "Almuerzos", "Cenas"], note: "La alimentación está sujeta al horario y disponibilidad del restaurante." },
     services: {
       label: "Lo esencial, incluido", title: "Comodidades que hacen la diferencia.",
-      parking: "Parqueadero para tu ruta", parkingBody: "Parqueadero incluido para carros, motos y camiones. Una parada práctica para viajeros y transportadores.",
+      parking: "Parqueadero para tu ruta", parkingBody: `Parqueadero incluido para ${esVehicles}.`,
       items: [["Atención 24 h", "Recibimos huéspedes de día y de noche, según disponibilidad."], ["Wi-Fi incluido", "Conexión disponible durante tu estadía."], ["Baños privados", "Cada una de las tres habitaciones tiene su propio baño."], ["Mascotas bienvenidas", "Consulta antes de viajar si necesitas confirmar alguna condición."], ["Restaurante", "Desayuno, almuerzo y cena en las mismas instalaciones."], ["Climatización", "Independiente o compartida, según la habitación."], ["Accesos independientes", "Entrada privada para cada habitación desde el pasillo."]],
     },
-    location: { label: "Sobre la vía nacional", title: "Tu próximo descanso, justo en el camino.", body: esLocation, street: `Barrio ${neighborhood}, vía nacional hacia ${direction}, junto a ${landmark}`, items: ["Fácil acceso desde la vía nacional", `Referencia visible: estación ${landmark}`, "Parada en tu recorrido por la costa Caribe", "Parqueadero para carros, motos y camiones"], directions: "Pedir indicaciones" },
+    location: { label: "Sobre la vía nacional", title: "Tu próximo descanso, justo en el camino.", body: esLocation, street: `Barrio ${neighborhood}. ${esRoad}`, items: ["Fácil acceso desde la vía nacional", `Referencia visible: estación ${landmark}`, "Parada en tu recorrido por la costa Caribe", `Parqueadero para ${esVehicles}`], directions: "Pedir indicaciones" },
     corporate: { label: "Estadías empresariales", title: "Para quienes están siempre en movimiento.", body: `Consulta opciones personalizadas de alojamiento y alimentación para empresas, contratistas, transportadores, trabajadores y estadías prolongadas. Podemos recibir hasta ${site.capacity} huéspedes en ${site.roomCount} habitaciones.`, cta: "Solicitar cotización" },
     faq: {
       label: "Antes de tu llegada", title: "Preguntas frecuentes",
@@ -53,7 +57,7 @@ export const content = {
         ["¿Dónde está ubicado Hospedaje ZD?", esLocation],
         ["¿Reciben huéspedes durante la noche?", "Sí. La atención está disponible las 24 horas, sujeta a disponibilidad de habitaciones."],
         ["¿Las habitaciones tienen baño privado?", "Sí. Las tres habitaciones cuentan con baño privado."],
-        ["¿El parqueadero está incluido?", "Sí. El hospedaje incluye parqueadero para carros, motos y camiones."],
+        ["¿El parqueadero está incluido?", `Sí. El hospedaje incluye parqueadero para ${esVehicles}.`],
         ["¿Todas las habitaciones tienen aire acondicionado independiente?", "No. Doble Essential y Queen Premium cuentan con aire acondicionado independiente. Twin Comfort tiene ventilador de piso y recibe climatización compartida."],
         ["¿Se admiten mascotas?", "Sí. Se admiten mascotas. Consulta previamente cualquier condición particular."],
         ["¿La alimentación está incluida?", "Se cobra por separado, salvo cuando contratas un paquete que incluye alimentación."],
@@ -63,7 +67,7 @@ export const content = {
       ],
     },
     mapTitle: "Ubicación de Hospedaje ZD en Google Maps",
-    reviews: { label: "Reseñas en Google", title: "¿Ya nos visitaste?", body: "Cuéntanos cómo fue tu visita. Tu opinión sincera sobre la atención, el alojamiento o la comida ayuda a otros viajeros a decidir dónde parar.", cta: "Escribir una reseña en Google", openProfile: "Abrir ficha en Google Maps", instructions: "En la ficha, abre «Reseñas» y elige «Escribir una reseña»." },
+    reviews: { label: "Reseñas en Google", title: "¿Ya nos visitaste?", body: "Cuéntanos cómo fue tu visita. Tu opinión sincera sobre la atención, el alojamiento o la comida ayuda a otros viajeros a decidir dónde parar.", cta: "Escribir una reseña en Google" },
     contact: { label: "Hablemos de tu viaje", title: "Tu próximo descanso está a un mensaje de distancia.", body: "Elige la habitación y el paquete que mejor se adapten a tu viaje. Escríbenos para confirmar tu estadía.", hours: "Atención 24 horas · Según disponibilidad", address: esLocation, alternate: "Línea alterna · Solo llamadas" },
     footer: { body: `Alojamiento familiar sobre la vía hacia ${direction}, en ${locality}, ${region}.`, visit: "Explora", contact: "Contacto", rights: "Todos los derechos reservados.", services: "Habitaciones privadas · Wi-Fi · Parqueadero · Restaurante" },
   },
@@ -95,10 +99,10 @@ export const content = {
     restaurant: { label: "Stay and dine", title: "Rest well. Eat well.", body: `You’ll find ${site.restaurant} right on the property. Add a meal package to your stay or pay for meals separately.`, meals: ["Breakfast", "Lunch", "Dinner"], note: "Meals are subject to the restaurant’s hours and availability." },
     services: {
       label: "The essentials, included", title: "Amenities that make your stay easier.",
-      parking: "Included roadside parking", parkingBody: "Parking for cars, motorcycles and trucks is included. A practical stop for drivers and travelers.",
+      parking: "Included roadside parking", parkingBody: `Parking for ${enVehicles} is included.`,
       items: [["24-hour reception", "We welcome guests day and night, subject to room availability."], ["Wi-Fi included", "Stay connected while you’re here."], ["Private bathrooms", "All three rooms have their own bathroom."], ["Pets welcome", "Please check any special arrangements with us before traveling."], ["On-site dining", "Breakfast, lunch and dinner right where you’re staying."], ["Cooling", "Individual air conditioning or shared cooling, depending on the room."], ["Separate entrances", "Each room has its own entrance off the hallway."]],
     },
-    location: { label: "On the national highway", title: "Your next rest stop, right on the way.", body: enLocation, street: `${neighborhood} neighborhood, national highway toward ${direction}, next to ${landmark}`, items: ["Easy access from the national highway", `Look for the ${landmark} service station`, "A stop on your journey along the Caribbean coast", "Parking for cars, motorcycles and trucks"], directions: "Ask for directions" },
+    location: { label: "On the national highway", title: "Your next rest stop, right on the way.", body: enLocation, street: `${neighborhood} neighborhood. ${enRoad}`, items: ["Easy access from the national highway", `Look for the ${landmark} service station`, "A stop on your journey along the Caribbean coast", `Parking for ${enVehicles}`], directions: "Ask for directions" },
     corporate: { label: "Corporate & extended stays", title: "For people who work on the move.", body: `Ask about tailored lodging and meals for companies, contractors, drivers, work trips and extended stays. We can host up to ${site.capacity} guests across ${site.roomCount} rooms.`, cta: "Request a quote" },
     faq: {
       label: "Before you arrive", title: "Frequently asked questions",
@@ -106,7 +110,7 @@ export const content = {
         ["Where is Hospedaje ZD?", enLocation],
         ["Can I arrive during the night?", "Yes. Reception is available 24 hours a day, subject to room availability."],
         ["Do the rooms have private bathrooms?", "Yes. All three rooms have private bathrooms."],
-        ["Is parking included?", "Yes. Parking is included for cars, motorcycles and trucks."],
+        ["Is parking included?", `Yes. Parking is included for ${enVehicles}.`],
         ["Does every room have its own A/C?", "No. The Essential Double and Premium Queen rooms each have their own A/C. The Twin Comfort room has a floor fan and shared cooling."],
         ["Are pets welcome?", "Yes. Please ask us in advance about any special arrangements."],
         ["Are meals included?", "Meals are charged separately unless you choose a package that includes them."],
@@ -116,7 +120,7 @@ export const content = {
       ],
     },
     mapTitle: "Hospedaje ZD location on Google Maps",
-    reviews: { label: "Google reviews", title: "Have you visited us?", body: "Tell us about your visit. An honest review of the service, rooms or food helps other travelers decide where to stop.", cta: "Write a Google review", openProfile: "Open listing in Google Maps", instructions: "In the listing, open “Reviews” and choose “Write a review.”" },
+    reviews: { label: "Google reviews", title: "Have you visited us?", body: "Tell us about your visit. An honest review of the service, rooms or food helps other travelers decide where to stop.", cta: "Write a Google review" },
     contact: { label: "Let’s talk about your trip", title: "Your next rest stop is a message away.", body: "Choose the room and meal package that suit your trip, then contact us directly to confirm your stay.", hours: "24-hour reception · Subject to availability", address: enLocation, alternate: "Alternate number · Calls only" },
     footer: { body: `Family-run lodging on the road to ${direction}, in ${locality}, ${region}, Colombia.`, visit: "Explore", contact: "Contact", rights: "All rights reserved.", services: "Private rooms · Wi-Fi · Parking · On-site dining" },
   },

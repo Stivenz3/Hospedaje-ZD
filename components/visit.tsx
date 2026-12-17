@@ -94,12 +94,9 @@ export function Reviews({ locale }: { locale: Locale }) {
   return <section className="reviews" id="resenas" aria-labelledby="reviews-title">
     <div className="shell reviews-grid">
       <SectionHeader label={t.label} title={t.title} body={t.body} id="reviews-title" />
-      <div>
-        <a className="button button-outline" href={site.googleReviewUrl ?? site.maps} target="_blank" rel="noopener noreferrer">
-          {site.googleReviewUrl ? t.cta : t.openProfile}<ArrowUpRight size={15} aria-hidden="true" />
-        </a>
-        {!site.googleReviewUrl && <p className="reviews-help">{t.instructions}</p>}
-      </div>
+      <a className="button button-outline" href={site.googleReviewUrl} target="_blank" rel="noopener noreferrer">
+        {t.cta}<ArrowUpRight size={15} aria-hidden="true" />
+      </a>
     </div>
   </section>;
 }

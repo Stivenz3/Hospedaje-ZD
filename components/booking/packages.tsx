@@ -60,7 +60,7 @@ export function Packages({ locale }: { locale: Locale }) {
             {mealIds.map((id) => (
               <div key={id}>
                 <dt>{rates.meals[id].name[locale]}</dt>
-                <dd>{id === "breakfast" ? `${copy.breakfastMax} ` : ""}{money(rates.meals[id].price)}</dd>
+                <dd>{money(rates.meals[id].price)}</dd>
               </div>
             ))}
           </dl>
